@@ -32,6 +32,8 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;
 .stat{font:800 28px Fraunces,serif}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;display:none;z-index:9}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pw{position:relative;display:block}.pw input{padding-right:46px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:transparent;color:var(--mut);padding:6px 10px;font-size:18px;line-height:1}
 @media(max-width:800px){#login{grid-template-columns:1fr}.hero{padding:30px;min-height:240px}}
 @media print{header,.noprint{display:none}}
 </style></head><body>
@@ -204,5 +206,14 @@ function vAcct(){
  $('#pf').onsubmit=async e=>{e.preventDefault();if($('#np').value!==$('#np2').value)return toast('Passwords do not match');
   const{error}=await SB.auth.updateUser({password:$('#np').value});toast(error?error.message:'Password updated');if(!error)e.target.reset()};
 }
+// Show/hide eye button on every password box (login, add staff, change password)
+function eyes(){document.querySelectorAll('input[type=password]').forEach(i=>{
+ if(i.parentNode.classList.contains('pw'))return;
+ const w=document.createElement('span');w.className='pw';i.before(w);w.append(i);
+ const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁';
+ b.setAttribute('aria-label','Show password');
+ b.onclick=()=>{const hide=i.type==='password';i.type=hide?'text':'password';b.textContent=hide?'🙈':'👁';b.setAttribute('aria-label',hide?'Hide password':'Show password')};
+ w.append(b)})}
+new MutationObserver(eyes).observe(app,{childList:true,subtree:true});
 boot();
 </script></body></html>
