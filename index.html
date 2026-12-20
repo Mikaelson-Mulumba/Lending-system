@@ -1,37 +1,38 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ledgerline – Loan Collections</title>
+<title>SaccoPro – Members, Savings, Shares &amp; Loans</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--ink:#14201b;--bg:#f3f1ea;--card:#fff;--g:#0f5c47;--g2:#0a3d30;--gold:#d9a521;--red:#b3392f;--mut:#64706a;--line:#e1ddd0}
+:root{--ink:#14201b;--bg:#f3f1ea;--g:#0f5c47;--g2:#0a3d30;--gold:#d9a521;--red:#b3392f;--mut:#64706a;--line:#e1ddd0}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3{font-family:Fraunces,serif;margin:0}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}.mut{color:var(--mut)}
 button,input,select{font:inherit}
 input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--g);color:#fff;font-weight:600}
-button.o{background:#fff;color:var(--g);border:1px solid var(--g)}button.r{background:var(--red)}
-button:disabled{opacity:.4;cursor:not-allowed}
+button.o{background:#fff;color:var(--g);border:1px solid var(--g)}button.r{background:var(--red)}button:disabled{opacity:.4;cursor:not-allowed}
 #login{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr}
-.hero{background:linear-gradient(rgba(10,61,48,.82),rgba(10,61,48,.9)),url(https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600) center/cover;color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:flex-end}
-.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.05;font-weight:800}.hero p{max-width:420px;opacity:.85}
+.hero{background:linear-gradient(rgba(10,61,48,.82),rgba(10,61,48,.92)),url(https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1600) center/cover;color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.05;font-weight:800}.hero p{max-width:440px;opacity:.85}
 .lbox{display:flex;align-items:center;justify-content:center;padding:30px}.lbox form{width:100%;max-width:340px;display:grid;gap:12px}
-header{background:var(--g2);color:#fff;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header{background:var(--g2);color:#fff;padding:12px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 header b{font:800 20px Fraunces,serif;margin-right:auto}
-nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;color:#cfe3da;padding:8px 14px}nav button.on{background:var(--gold);color:var(--ink)}
-main{max-width:1100px;margin:0 auto;padding:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;color:#cfe3da;padding:8px 12px}nav button.on{background:var(--gold);color:var(--ink)}
+main{max-width:1150px;margin:0 auto;padding:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.banner{background:linear-gradient(rgba(10,61,48,.8),rgba(10,61,48,.9)),url(https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1400) center/cover;color:#fff;border-radius:12px;padding:28px;margin-bottom:18px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--mut);font-weight:500}
 .n{text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto}
-.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}.pd{background:#d8f0e4;color:var(--g)}.np{background:#f7dcd8;color:var(--red)}
-.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.pd{background:#d8f0e4;color:var(--g)}.np{background:#f7dcd8;color:var(--red)}.wt{background:#fbefc9;color:#8a6410}
+.tot td{font-weight:700;border-top:2px solid var(--ink)}.sec th{background:#f3f1ea;color:var(--ink);font-weight:700}
 .stat{font:800 28px Fraunces,serif}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;display:none;z-index:9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;display:none;z-index:9;max-width:90%}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ln{display:none}.isloan .ln{display:grid}.isexp #lm{display:none}
 .pw{position:relative;display:block}.pw input{padding-right:46px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:transparent;color:var(--mut);padding:6px 10px;font-size:18px;line-height:1}
 @media(max-width:800px){#login{grid-template-columns:1fr}.hero{padding:30px;min-height:240px}}
@@ -39,25 +40,27 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;
 </style></head><body>
 <div id="app"></div><div id="toast"></div>
 <script>
-// ====== PASTE YOUR SUPABASE DETAILS HERE (Project Settings > API) ======
+// ====== SUPABASE DETAILS ======
 const SB_URL='https://fjzlvilvmqxqqzztfhgf.supabase.co', SB_KEY='sb_publishable_CvDO_T__1n11ULDHVr0ukw_g56FK7Fn';
-// ========================================================================
-const SB=supabase.createClient(SB_URL,SB_KEY);
+// ==============================
+const SB=supabase.createClient(SB_URL,SB_KEY), PRICE=20000, MAXS=20, LOCK=180000;
 const $=s=>document.querySelector(s), app=$('#app');
 const f=n=>Math.round(Number(n||0)).toLocaleString();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const iso=d=>d.toISOString().slice(0,10), today=()=>iso(new Date());
 const add=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return iso(x)};
 const endOf=c=>add(c.start_date,c.period_weeks*7-1);
-const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',3500)};
-let me,tab,S={date:today(),pm:{},cust:[],edit:null,staff:[]};
-const isAdmin=()=>me.role==='admin';
-
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',4000)};
+let me,R,tab,P={},S={date:today(),pm:{}};
+const canEnter=()=>R==='officer'||R==='accountant';
 async function all(mk){let r=[],i=0;for(;;){const{data,error}=await mk().range(i,i+999);if(error)throw error;r=r.concat(data);if(data.length<1000)return r;i+=1000}}
-const LOCK=3*60000, left=r=>new Date(r.created_at).getTime()+LOCK-Date.now();
+const nm=id=>{const p=P[id];return p?(p.full_name||p.user_id):'—'};
+const st=r=>r.acc_status=='rejected'||r.mgr_status=='rejected'?['Rejected','np']:r.mgr_status=='approved'?['Approved','pd']:r.acc_status=='approved'?['Awaiting manager','wt']:['Awaiting accountant','wt'];
+const pend=q=>R=='accountant'?q.eq('acc_status','pending'):R=='manager'?q.eq('acc_status','approved').eq('mgr_status','pending'):q.neq('acc_status','rejected').eq('mgr_status','pending');
+const loadP=async()=>{P={};(await all(()=>SB.from('profiles').select('*').order('id'))).forEach(p=>P[p.id]=p)};
 
 function loginView(){
- app.innerHTML=`<div id=login><div class=hero><h1>Every shilling,<br>accounted for.</h1><p>Daily loan collections, recorded by your team and balanced automatically.</p></div>
+ app.innerHTML=`<div id=login><div class=hero><h1>Your SACCO,<br>every shilling<br>accounted for.</h1><p>Members, savings, shares and loans, approved step by step and balanced automatically.</p></div>
  <div class=lbox><form id=lf><h2>Sign in</h2><label>User ID<input id=u autocomplete=username required></label>
  <label>Password<input id=p type=password autocomplete=current-password required></label><button>Sign in</button></form></div></div>`;
  $('#lf').onsubmit=async e=>{e.preventDefault();
@@ -67,131 +70,167 @@ function loginView(){
 async function boot(){
  const{data:{user}}=await SB.auth.getUser(); if(!user)return loginView();
  const{data}=await SB.from('profiles').select('*').eq('id',user.id).single(); if(!data){await SB.auth.signOut();return loginView()}
- me=data; tab='today'; shell();
+ me=data;R=me.role;await loadP();tab='home';shell();
 }
+const T={home:'Dashboard',members:'Members',reg:'Register member',rec:'Record',collect:'Loan collections',appr:'Approvals',rep:'Reports',staff:'Staff',acct:'Account'};
+const NAV={officer:['home','members','reg','rec','collect','acct'],accountant:['home','members','reg','rec','collect','appr','rep','acct'],manager:['home','members','appr','rep','acct'],admin:['home','members','appr','rep','staff','acct']};
 function shell(){
- const tabs=[['today','Daily collections'],...(isAdmin()?[]:[['reg','Register customer']]),['cust','Customers'],...(isAdmin()?[['rep','Reports'],['staff','Staff']]:[]),['acct','Account']];
- app.innerHTML=`<header><b>Ledgerline</b><nav>${tabs.map(t=>`<button data-t=${t[0]} class="${t[0]==tab?'on':''}">${t[1]}</button>`).join('')}</nav>
- <span>${esc(me.full_name||me.user_id)} (${me.role})</span><button class=o style="color:#fff;border-color:#fff;background:transparent" id=out>Sign out</button></header><main id=m></main>`;
+ app.innerHTML=`<header><b>SaccoPro</b><nav>${NAV[R].map(t=>`<button data-t=${t} class="${t==tab?'on':''}">${T[t]}</button>`).join('')}</nav>
+ <span>${esc(nm(me.id))} · ${R}</span><button class=o style="color:#fff;border-color:#fff;background:transparent" id=out>Sign out</button></header><main id=m></main>`;
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell()});
  $('#out').onclick=async()=>{await SB.auth.signOut();loginView()};
- ({today:vToday,reg:vReg,cust:vCust,rep:vRep,staff:vStaff,acct:vAcct})[tab]();
+ ({home:vHome,members:vMembers,reg:vReg,rec:vRec,collect:vCollect,appr:vAppr,rep:vRep,staff:vStaff,acct:vAcct})[tab]();
 }
 
-// ---------- Daily collections ----------
-async function vToday(){
- const m=$('#m'); m.innerHTML='<p>Loading…</p>'; const d=S.date;
- S.cust=await all(()=>SB.from('customers').select('*').lte('start_date',d).gte('start_date',add(d,-84)).order('id'));
- const pays=await all(()=>SB.from('payments').select('*').eq('pay_date',d).order('id'));
- S.pm={};pays.forEach(p=>S.pm[p.customer_id]=p);
- const rows=S.cust.filter(c=>endOf(c)>=d), roAdm=isAdmin();
- m.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Collections</h2><input type=date id=dt value="${d}" style="width:auto"></div>
- <p style="color:var(--mut)">${rows.length} active loans · collected ${f(pays.filter(p=>p.paid).reduce((a,p)=>a+Number(p.amount),0))}${roAdm?' · admin view is read-only':' · each entry can be changed for 3 minutes after saving'}</p>
- <div class=wrap><table><tr><th>Customer</th><th class=n>Due today</th><th>Amount paid</th><th>Status</th><th></th></tr>
- ${rows.map(c=>{const p=S.pm[c.id],exp=p?new Date(p.created_at).getTime()+LOCK:0,dis=roAdm||(p&&exp<Date.now());
-  return `<tr><td>${esc(c.full_name)}</td><td class=n>${f(c.daily_amount)}</td>
-  <td><input id=a${c.id} type=number value="${p?p.amount:c.daily_amount}" style="width:110px" ${dis?'disabled':''}></td>
-  <td>${p?`<span class="pill ${p.paid?'pd':'np'}">${p.paid?'Paid':'Not paid'}</span>`:'<span style="color:var(--mut)">Pending</span>'}</td>
-  <td class=row><button data-k=1 data-e=${exp} onclick="mark('${c.id}',true)" ${dis?'disabled':''}>Paid</button>
-  <button data-k=1 data-e=${exp} class=r onclick="mark('${c.id}',false)" ${dis?'disabled':''}>Not paid</button><small class=lk data-e=${exp}></small></td></tr>`}).join('')||'<tr><td colspan=5>No active loans on this date.</td></tr>'}
- </table></div></div>`;
- $('#dt').onchange=e=>{S.date=e.target.value||today();vToday()};
+// ---------- Dashboard ----------
+async function vHome(){
+ const m=$('#m');m.innerHTML='<p>Loading…</p>';
+ const [ms,ls]=await Promise.all([all(()=>SB.from('member_summary').select('*').neq('acc_status','rejected').neq('mgr_status','rejected').order('id')),all(()=>SB.from('loan_summary').select('*').order('id'))]);
+ let pc=0;if(R!='officer')for(const t of ['members','loans','txns']){const{count}=await pend(SB.from(t).select('id',{count:'exact',head:true}));pc+=count||0}
+ const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0), out=sum(ls,l=>l.daily_amount*l.period_weeks*7-l.paid_total);
+ const K=[[ms.length,'Members'],[f(sum(ms,x=>+x.shares)),'Share capital (UGX)'],[f(sum(ms,x=>+x.savings)),'Member savings (UGX)'],[f(out),'Loans outstanding (UGX)'],[ms.filter(x=>x.shares<PRICE).length,'Members below 1 share'],...(R!='officer'?[[pc,'Entries awaiting approval']]:[])];
+ m.innerHTML=`<div class=banner><h2>Welcome, ${esc(nm(me.id))}</h2><p style="margin:6px 0 0;opacity:.85">${new Date().toDateString()} · ${R}</p></div>
+ <div class="grid">${K.map(k=>`<div class=card style="margin:0"><div class=stat>${k[0]}</div><span class=mut>${k[1]}</span></div>`).join('')}</div>`;
 }
-async function mark(id,paid){
- const old=S.pm[id], amt=paid?+$('#a'+id).value:0; let r;
- if(paid&&!(amt>0))return toast('Enter the amount paid');
- r=old?await SB.from('payments').update({paid,amount:amt}).eq('id',old.id).select()
-      :await SB.from('payments').insert({customer_id:id,pay_date:S.date,paid,amount:amt}).select();
- if(r.error||!r.data.length)return toast('Locked: the 3 minutes have passed');
- toast('Saved. You can change it for 3 minutes.'); S.pm[id]=r.data[0]; vToday();
+
+// ---------- Members ----------
+async function vMembers(){
+ const m=$('#m');m.innerHTML='<p>Loading…</p>';
+ const rows=await all(()=>SB.from('member_summary').select('*').order('created_at',{ascending:false}));
+ const draw=q=>{$('#tb').innerHTML=rows.filter(x=>(x.full_name+x.location).toLowerCase().includes(q)).map(x=>{const s=st(x),n=Math.floor(x.shares/PRICE);
+  return `<tr><td><b>${esc(x.full_name)}</b><br><small class=mut>${esc(x.location)} · age ${x.age} · saves ${x.saving_freq}</small></td>
+  <td class=n>${n}/${MAXS}<br><small class=mut>${f(x.shares)}</small>${x.shares<PRICE?'<br><span class="pill np">needs 1st share</span>':''}</td>
+  <td class=n>${f(x.savings)}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td><small>${esc(nm(x.created_by))}</small></td></tr>`}).join('')||'<tr><td colspan=5>No members yet.</td></tr>'};
+ m.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Members (${rows.length})</h2><input id=q placeholder="Search name or location" style="width:240px"></div>
+ <div class=wrap><table><tr><th>Member</th><th class=n>Shares</th><th class=n>Savings</th><th>Status</th><th>Entered by</th></tr><tbody id=tb></tbody></table></div></div>`;
+ draw('');$('#q').oninput=e=>draw(e.target.value.toLowerCase());
+}
+
+// ---------- Register member ----------
+function vReg(){
+ $('#m').innerHTML=`<div class=card><h2>Register member</h2><p class=mut>Every member must hold at least 1 share (UGX ${f(PRICE)}). If none is bought, the first savings are moved into shares automatically until it is complete. Maximum ${MAXS} shares.</p>
+ <form id=rf class=grid style="margin-top:12px"><label>Full name<input name=full_name required></label><label>Age<input name=age type=number min=16 required></label><label>Location<input name=location required></label>
+ <label>Saving pattern<select name=saving_freq><option value=daily>Daily</option><option value=weekly>Weekly</option></select></label>
+ <label>Buy shares now (UGX, optional)<input name=sh type=number min=0></label><label>First savings now (UGX, optional)<input name=sv type=number min=0></label>
+ <div style="align-self:end"><button>Register</button></div></form></div>`;
+ $('#rf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+  const{data,error}=await SB.from('members').insert({full_name:v.full_name,age:+v.age,location:v.location,saving_freq:v.saving_freq}).select().single();
+  if(error)return toast(error.message);
+  for(const[k,a]of[['share',+v.sh],['saving',+v.sv]])if(a>0){const r=await SB.from('txns').insert({member_id:data.id,kind:k,amount:a});if(r.error)toast(r.error.message)}
+  toast('Member registered. Sent for approval.');e.target.reset()};
+}
+
+// ---------- Record savings / shares / loans / expenses ----------
+async function vRec(){
+ const ms=await all(()=>SB.from('members').select('id,full_name,location').neq('acc_status','rejected').neq('mgr_status','rejected').order('id'));
+ const map={};ms.forEach(x=>map[`${x.full_name} · ${x.location} · ${x.id.slice(0,4)}`]=x.id);
+ $('#m').innerHTML=`<div class=card><h2>Record transaction</h2><form id=tf class=grid style="margin-top:12px">
+ <label>Type<select name=kind id=kd><option value=saving>Savings deposit</option><option value=share>Share purchase</option><option value=loan>New loan</option>${R=='accountant'?'<option value=expense>Expense</option>':''}</select></label>
+ <label id=lm>Member (type to search)<input name=member list=ml autocomplete=off></label><datalist id=ml>${Object.keys(map).map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+ <label>Amount (UGX)<input name=amount type=number min=1 required></label><label>Date<input name=date type=date value="${today()}" required></label>
+ <label class=ln>Loan period<select name=period>${[4,5,6,8,9,10,12].map(w=>`<option value=${w}>${w} weeks</option>`).join('')}</select></label>
+ <label class=ln>Paid daily (UGX)<input name=daily type=number min=1></label>
+ <label>Note (optional)<input name=note></label><div style="align-self:end"><button>Save</button></div></form></div>`;
+ const tf=$('#tf');$('#kd').onchange=e=>tf.className='grid '+(e.target.value=='loan'?'isloan':e.target.value=='expense'?'isexp':'');
+ tf.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(tf)),k=v.kind,mid=map[v.member];
+  if(k!='expense'&&!mid)return toast('Pick the member from the list');
+  if(k=='loan'&&!(+v.daily>0))return toast('Enter the daily payment');
+  const r=k=='loan'?await SB.from('loans').insert({member_id:mid,amount_borrowed:+v.amount,period_weeks:+v.period,daily_amount:+v.daily,start_date:v.date})
+   :await SB.from('txns').insert({member_id:k=='expense'?null:mid,kind:k,amount:+v.amount,tx_date:v.date,note:v.note||null});
+  if(r.error)return toast(r.error.message);toast('Saved. Sent for approval.');tf.amount.value=tf.note.value='';};
+}
+
+// ---------- Daily loan collections ----------
+async function vCollect(){
+ const m=$('#m');m.innerHTML='<p>Loading…</p>';const d=S.date;
+ const ls=await all(()=>SB.from('loan_summary').select('*').lte('start_date',d).gte('start_date',add(d,-84)).order('id'));
+ const pays=await all(()=>SB.from('txns').select('*').eq('kind','loan_payment').eq('tx_date',d).neq('acc_status','rejected').neq('mgr_status','rejected').order('id'));
+ S.pm={};pays.forEach(p=>S.pm[p.loan_id]=p);
+ const rows=ls.filter(c=>endOf(c)>=d),ro=!canEnter();
+ m.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Loan collections</h2><input type=date id=dt value="${d}" style="width:auto"></div>
+ <p class=mut>${rows.length} active loans · ${ro?'view only':'an entry can be changed for 3 minutes after saving'}</p>
+ <div class=wrap><table><tr><th>Member</th><th class=n>Due</th><th>Amount paid</th><th>Status</th><th></th></tr>
+ ${rows.map(c=>{const p=S.pm[c.id],exp=p?new Date(p.created_at).getTime()+LOCK:0,dis=ro||(p&&(exp<Date.now()||p.acc_status!='pending'));
+  return `<tr><td>${esc(c.full_name)}</td><td class=n>${f(c.daily_amount)}</td><td><input id=a${c.id} type=number value="${p?p.amount:c.daily_amount}" style="width:110px" ${dis?'disabled':''}></td>
+  <td>${p?`<span class="pill ${p.paid?'pd':'np'}">${p.paid?'Paid':'Not paid'}</span>`:'<span class=mut>Pending</span>'}</td>
+  <td class=row><button data-k=1 data-e=${exp} onclick="mark('${c.id}','${c.member_id}',true)" ${dis?'disabled':''}>Paid</button>
+  <button data-k=1 data-e=${exp} class=r onclick="mark('${c.id}','${c.member_id}',false)" ${dis?'disabled':''}>Not paid</button><small class=lk data-e=${exp}></small></td></tr>`}).join('')||'<tr><td colspan=5>No active loans on this date.</td></tr>'}
+ </table></div></div>`;
+ $('#dt').onchange=e=>{S.date=e.target.value||today();vCollect()};
+}
+async function mark(id,mid,paid){
+ const old=S.pm[id],amt=paid?+$('#a'+id).value:0;if(paid&&!(amt>0))return toast('Enter the amount paid');
+ const r=old?await SB.from('txns').update({paid,amount:amt}).eq('id',old.id).select()
+  :await SB.from('txns').insert({loan_id:id,member_id:mid,kind:'loan_payment',amount:amt,paid,tx_date:S.date}).select();
+ if(r.error||!r.data.length)return toast(r.error?r.error.message:'Locked: the 3 minutes have passed');
+ toast('Saved. Sent for approval.');vCollect();
 }
 setInterval(()=>{const now=Date.now();
  document.querySelectorAll('.lk').forEach(s=>{const e=+s.dataset.e;if(!e)return;const l=e-now;s.textContent=l>0?` ${Math.floor(l/60000)}:${String(Math.floor(l/1000)%60).padStart(2,'0')} left`:' 🔒'});
  document.querySelectorAll('button[data-k][data-e]').forEach(b=>{const e=+b.dataset.e;if(e&&e<now){b.disabled=true;const i=b.closest('tr').querySelector('input');if(i)i.disabled=true}})},1000);
 
-// ---------- Register / edit customer ----------
-function vReg(){
- const e=S.edit||{};
- $('#m').innerHTML=`<div class=card><h2>${e.id?'Edit customer':'Register customer'}</h2><p style="color:var(--mut)">After saving, you have 3 minutes to correct mistakes.</p>
- <form id=rf class=grid>
- <label>Full name<input name=full_name required value="${esc(e.full_name)}"></label>
- <label>Age<input name=age type=number min=18 required value="${e.age??''}"></label>
- <label>Address<input name=address required value="${esc(e.address)}"></label>
- <label>Amount borrowed<input name=amount_borrowed type=number min=1 required value="${e.amount_borrowed??''}"></label>
- <label>Loan period<select name=period_weeks>${[4,5,6,8,9,10,12].map(w=>`<option value=${w} ${e.period_weeks==w?'selected':''}>${w} weeks</option>`).join('')}</select></label>
- <label>Amount paid daily<input name=daily_amount type=number min=1 required value="${e.daily_amount??''}"></label>
- <label>First collection date<input name=start_date type=date required value="${e.start_date||today()}"></label>
- <div style="align-self:end"><button>${e.id?'Save changes':'Register'}</button></div></form></div>`;
- $('#rf').onsubmit=async ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(ev.target));
-  ['age','amount_borrowed','period_weeks','daily_amount'].forEach(k=>v[k]=+v[k]);
-  const r=e.id?await SB.from('customers').update(v).eq('id',e.id).select():await SB.from('customers').insert(v).select();
-  if(r.error||!r.data.length)return toast('Not saved. The 3 minutes may have passed.');
-  S.edit=null;toast('Customer saved');tab='cust';shell()};
-}
-
-// ---------- Customers ----------
-async function vCust(){
+// ---------- Approvals ----------
+async function vAppr(){
  const m=$('#m');m.innerHTML='<p>Loading…</p>';
- const rows=await all(()=>SB.from('loan_summary').select('*').order('created_at',{ascending:false}));
- S.staff=await all(()=>SB.from('profiles').select('*').order('id'));
- const nm=id=>(S.staff.find(s=>s.id===id)||{}).user_id||'—';
- const draw=q=>{const L=rows.filter(c=>c.full_name.toLowerCase().includes(q));
-  $('#tb').innerHTML=L.map(c=>{const due=c.daily_amount*c.period_weeks*7,ed=left(c)>0&&c.created_by===me.id;
-   return `<tr><td>${esc(c.full_name)}<br><small style="color:var(--mut)">${esc(c.address)} · age ${c.age}</small></td><td class=n>${f(c.amount_borrowed)}</td><td class=n>${c.period_weeks}w</td><td class=n>${f(c.daily_amount)}</td>
-   <td class=n>${f(c.paid_total)}</td><td class=n><b>${f(due-c.paid_total)}</b></td><td class=n>${c.missed_days}</td>${isAdmin()?`<td>${esc(nm(c.created_by))}</td>`:`<td>${ed?`<button class=o onclick='S.edit=${JSON.stringify(c).replace(/'/g,"&#39;")};tab="reg";shell()'>Edit</button>`:''}</td>`}</tr>`}).join('')||'<tr><td colspan=8>No customers yet.</td></tr>'};
- m.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Customers (${rows.length})</h2><input id=q placeholder="Search name" style="width:220px"></div>
- <div class=wrap><table><tr><th>Customer</th><th class=n>Borrowed</th><th class=n>Period</th><th class=n>Daily</th><th class=n>Paid</th><th class=n>Balance</th><th class=n>Missed</th><th>${isAdmin()?'Worker':''}</th></tr><tbody id=tb></tbody></table></div></div>`;
- draw('');$('#q').oninput=e=>draw(e.target.value.toLowerCase());
+ const sel={members:'*',loans:'*,members(full_name)',txns:'*,members(full_name)'},out=[];
+ for(const t of ['members','loans','txns'])(await all(()=>pend(SB.from(t).select(sel[t])).order('created_at'))).forEach(r=>out.push({t,r}));
+ S.pend=out;const can=R=='accountant'||R=='manager',now=Date.now();
+ const desc=({t,r})=>t=='members'?`New member <b>${esc(r.full_name)}</b>, age ${r.age}, ${esc(r.location)} (${r.saving_freq})`
+  :t=='loans'?`Loan for <b>${esc(r.members?.full_name)}</b>: ${f(r.amount_borrowed)} over ${r.period_weeks} weeks, ${f(r.daily_amount)}/day`
+  :`${{saving:'Savings',share:'Share purchase',loan_payment:r.paid?'Loan repayment':'Loan day NOT paid',expense:'Expense'}[r.kind]}${r.members?' · <b>'+esc(r.members.full_name)+'</b>':''}${r.note?' · '+esc(r.note):''}`;
+ m.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Approvals (${out.length})</h2>${can&&out.length?'<button onclick="bulk()">Approve all</button>':''}</div>
+ <p class=mut>${R=='accountant'?'You have 24 hours to review each entry from the field officers.':R=='manager'?'You have 24 hours to review each entry after the accountant approves it.':'Everything awaiting approval. Overdue entries are flagged.'}</p>
+ <div class=wrap><table><tr><th>Entry</th><th class=n>UGX</th><th>By</th><th>Deadline</th><th></th></tr>
+ ${out.map(({t,r})=>{const due=new Date(r.acc_status=='approved'?r.acc_at:r.created_at).getTime()+864e5,late=due<now;
+  return `<tr><td>${desc({t,r})}<br><small class=mut>${r.acc_status=='approved'?'Accountant approved':'Awaiting accountant'}${t=='txns'?' · '+r.tx_date:''}</small></td>
+  <td class=n>${t=='members'?'':f(t=='loans'?r.amount_borrowed:r.amount)}</td><td>${esc(nm(r.created_by))}</td>
+  <td>${late?'<span class="pill np">OVERDUE</span>':''}<br><small>${new Date(due).toLocaleString()}</small></td>
+  <td>${can?`<button onclick="act('${t}',['${r.id}'],true)">✓</button> <button class=r onclick="act('${t}',['${r.id}'],false)">✕</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=5>Nothing waiting. All caught up.</td></tr>'}
+ </table></div></div>`;
 }
+async function act(t,ids,ok){const{error}=await SB.rpc('approve',{t,ids,ok});if(error)return toast(error.message);toast(ok?'Approved':'Rejected');vAppr()}
+async function bulk(){if(!confirm('Approve all '+S.pend.length+' entries shown?'))return;
+ for(const t of ['members','loans','txns']){const ids=S.pend.filter(x=>x.t==t).map(x=>x.r.id);
+  for(let i=0;i<ids.length;i+=300){const{error}=await SB.rpc('approve',{t,ids:ids.slice(i,i+300),ok:true});if(error)return toast(error.message)}}
+ toast('All approved');vAppr()}
 
-// ---------- Reports (admin) ----------
-async function vRep(){
- const P=[['1 week',7],['2 weeks',14],['1 month',30],['4 months',120],['6 months',180],['1 year',365]];
- $('#m').innerHTML=`<div class="card noprint"><h2>Reports</h2><div class=row style="margin-top:10px">${P.map(p=>`<button class=o onclick="report(${p[1]},'${p[0]}')">${p[0]}</button>`).join('')}</div></div><div id=rp></div>`;
+// ---------- Reports ----------
+function vRep(){
+ const Pd=[['1 day',1],['1 week',7],['2 weeks',14],['1 month',30],['3 months',90],['6 months',180],['1 year',365]];
+ $('#m').innerHTML=`<div class="card noprint"><h2>Reports</h2><div class=row style="margin-top:10px">${Pd.map(p=>`<button class=o onclick="report(add(today(),-${p[1]-1}),today(),'last ${p[0]}')">${p[0]}</button>`).join('')}</div>
+ <div class=row style="margin-top:12px"><label>From<input type=date id=cf value="${add(today(),-29)}"></label><label>To<input type=date id=ct value="${today()}"></label>
+ <button style="align-self:end" onclick="report($('#cf').value,$('#ct').value,'custom period')">Custom report</button></div></div><div id=rp></div>`;
 }
-async function report(days,label){
- const rp=$('#rp');rp.innerHTML='<p>Building report…</p>';
- const to=today(),from=add(to,-(days-1));
- const [cs,pays,sum,staff]=await Promise.all([all(()=>SB.from('customers').select('*').order('id')),
-  all(()=>SB.from('payments').select('*').gte('pay_date',from).lte('pay_date',to).order('id')),
-  all(()=>SB.from('loan_summary').select('amount_borrowed,daily_amount,period_weeks,paid_total').order('id')),
-  all(()=>SB.from('profiles').select('*').order('id'))]);
- const sumv=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
- const issued=cs.filter(c=>c.start_date>=from&&c.start_date<=to), lent=sumv(issued,c=>+c.amount_borrowed);
- const interest=sumv(issued,c=>c.daily_amount*c.period_weeks*7-c.amount_borrowed);
- const days_=c=>{const a=c.start_date>from?c.start_date:from,b=endOf(c)<to?endOf(c):to;return Math.max(0,(new Date(b)-new Date(a))/864e5+1)};
- const expected=sumv(cs,c=>days_(c)*c.daily_amount);
- const paidRows=pays.filter(p=>p.paid), collected=sumv(paidRows,p=>+p.amount), missed=pays.filter(p=>!p.paid).length;
- const book=sumv(sum,c=>c.daily_amount*c.period_weeks*7-c.paid_total);
- const net=collected-lent;
- const wk=staff.filter(s=>s.role==='worker').map(w=>({w,n:issued.filter(c=>c.created_by===w.id).length,l:sumv(issued.filter(c=>c.created_by===w.id),c=>+c.amount_borrowed),c:sumv(paidRows.filter(p=>p.created_by===w.id),p=>+p.amount)}));
- rp.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Statement: last ${label}</h2><span>${from} to ${to}</span><button class="o noprint" onclick="print()">Print</button></div>
- <div class=grid style="margin:16px 0"><div><div class=stat>${f(collected)}</div>Cash collected</div><div><div class=stat>${f(lent)}</div>Cash lent out</div>
- <div><div class=stat style="color:${net<0?'var(--red)':'var(--g)'}">${f(net)}</div>Net cash flow</div><div><div class=stat>${f(book)}</div>Still owed by customers</div></div>
- <table><tr><th>Account</th><th class=n>Amount</th></tr>
- <tr><td><b>Cash in</b></td><td></td></tr><tr><td>&nbsp;&nbsp;Repayments collected (${paidRows.length} payments)</td><td class=n>${f(collected)}</td></tr>
- <tr><td><b>Cash out</b></td><td></td></tr><tr><td>&nbsp;&nbsp;New loans issued (${issued.length} loans)</td><td class=n>(${f(lent)})</td></tr>
- <tr class=tot><td>Net cash flow</td><td class=n>${f(net)}</td></tr>
- <tr><td><b>Collection performance</b></td><td></td></tr><tr><td>&nbsp;&nbsp;Expected collections for the period</td><td class=n>${f(expected)}</td></tr>
- <tr><td>&nbsp;&nbsp;Shortfall (expected − collected)</td><td class=n>${f(expected-collected)}</td></tr>
- <tr><td>&nbsp;&nbsp;Payments marked “not paid”</td><td class=n>${missed}</td></tr>
- <tr><td>&nbsp;&nbsp;Collection rate</td><td class=n>${expected?Math.round(collected/expected*100):0}%</td></tr>
- <tr><td><b>Outlook</b></td><td></td></tr><tr><td>&nbsp;&nbsp;Interest built into new loans</td><td class=n>${f(interest)}</td></tr>
- <tr><td>&nbsp;&nbsp;Outstanding loan book (all loans)</td><td class=n>${f(book)}</td></tr></table></div>
- <div class=card><h3>By worker</h3><div class=wrap><table><tr><th>Worker</th><th class=n>Loans issued</th><th class=n>Amount lent</th><th class=n>Collected</th></tr>
- ${wk.map(x=>`<tr><td>${esc(x.w.full_name||x.w.user_id)}</td><td class=n>${x.n}</td><td class=n>${f(x.l)}</td><td class=n>${f(x.c)}</td></tr>`).join('')||'<tr><td colspan=4>No workers yet.</td></tr>'}</table></div></div>`;
+async function report(pf,pt,label){
+ const rp=$('#rp');if(!pf||!pt||pf>pt)return toast('Choose a valid date range');rp.innerHTML='<p>Building report…</p>';
+ const{data:d,error}=await SB.rpc('report',{pf,pt});if(error)return rp.innerHTML=esc(error.message);
+ const n=(new Date(pt)-new Date(pf))/864e5+1,cin=d.sav+d.shr+d.rep,cout=d.lent+d.exp,net=cin-cout,profit=d.int-d.exp;
+ const ratio=d.due_all?1-d.prin_all/d.due_all:0,pi=d.proj_col*ratio,pe=d.exp/n*30,pp=pi-pe,out=d.due_all-d.rep_all;
+ const rw=(l,v,c='')=>`<tr class="${c}"><td>${l}</td><td class=n>${v}</td></tr>`,sc=(t)=>`<tr class=sec><th colspan=2>${t}</th></tr>`,col=v=>v<0?'var(--red)':'var(--g)';
+ rp.innerHTML=`<div class=card><div class=row><h2 style="margin-right:auto">Statement: ${label}</h2><span>${pf} to ${pt}</span><button class="o noprint" onclick="print()">Print</button></div>
+ <div class=grid style="margin:16px 0"><div><div class=stat style="color:${col(profit)}">${f(profit)}</div>${profit>=0?'Profit':'Loss'} (interest − expenses)</div>
+ <div><div class=stat>${f(cin)}</div>Cash in</div><div><div class=stat>${f(cout)}</div>Cash out</div><div><div class=stat style="color:${col(net)}">${f(net)}</div>Net cash flow</div></div>
+ <table><tr><th>Account</th><th class=n>UGX</th></tr>
+ ${sc('Savings')}${rw(`Deposits (${d.sav_n})`,f(d.sav))}${rw('Total savings held at end',f(d.sav_bal),'tot')}
+ ${sc('Shares')}${rw('New share capital',f(d.shr))}${rw('Total share capital at end',f(d.shr_bal),'tot')}${rw('Members / below the 1-share minimum',`${d.members} / ${d.below_min}`)}${rw('New members',d.new_members)}
+ ${sc('Loans')}${rw(`Loans issued (${d.lent_n})`,f(d.lent))}${rw('Repayments collected',f(d.rep))}${rw('Expected collections',f(d.expected))}${rw('Shortfall',f(d.expected-d.rep))}
+ ${rw('Collection rate',(d.expected?Math.round(d.rep/d.expected*100):0)+'%')}${rw('Days marked not paid',d.missed)}${rw('Outstanding loan book at end',f(out),'tot')}
+ ${sc('Cash flow')}${rw('Savings + shares + repayments (in)',f(cin))}${rw('Loans issued + expenses (out)',`(${f(cout)})`)}${rw('Net cash flow',f(net),'tot')}
+ ${sc('Profit and loss')}${rw('Interest earned on loan repayments',f(d.int))}${rw('Less: expenses',`(${f(d.exp)})`)}${rw(profit>=0?'Net profit':'Net loss',f(profit),'tot')}
+ ${sc('Projections, next 30 days (from today’s active loans and this period’s averages)')}${rw('Expected loan collections',f(d.proj_col))}${rw('Projected interest income',f(pi))}
+ ${rw('Projected expenses (period average)',`(${f(pe)})`)}${rw(pp>=0?'Projected profit':'Projected loss',f(pp),'tot')}${rw('Projected savings (period average)',f(d.sav/n*30))}</table>
+ <p class=mut style="margin-top:12px">Only manager-approved entries are counted. Awaiting approval in this period: ${d.pend_n} entries (UGX ${f(d.pend_amt)}), not included above.</p></div>`;
 }
 
 // ---------- Staff (admin) ----------
 async function vStaff(){
- S.staff=await all(()=>SB.from('profiles').select('*').order('user_id'));
- $('#m').innerHTML=`<div class=card><h2>Add staff</h2><form id=sf class=grid style="margin-top:10px">
- <label>Full name<input name=nm required></label><label>User ID<input name=uid required pattern="[A-Za-z0-9._-]+"></label>
- <label>Password<input name=pw type=password minlength=6 required></label>
- <label>Role<select name=r><option value=worker>Worker</option><option value=admin>Admin</option></select></label>
+ await loadP();const L=Object.values(P).sort((a,b)=>a.role.localeCompare(b.role));
+ $('#m').innerHTML=`<div class=card><h2>Add staff</h2><form id=sf class=grid style="margin-top:10px"><label>Full name<input name=nm required></label>
+ <label>User ID<input name=uid required pattern="[A-Za-z0-9._-]+"></label><label>Password<input name=pw type=password minlength=6 required></label>
+ <label>Role<select name=r><option value=officer>Field officer</option><option value=accountant>Accountant</option><option value=manager>Manager</option><option value=admin>Admin</option></select></label>
  <div style="align-self:end"><button>Create account</button></div></form></div>
  <div class=card><h2>Team</h2><table><tr><th>Name</th><th>User ID</th><th>Role</th><th></th></tr>
- ${S.staff.map(s=>`<tr><td>${esc(s.full_name)}</td><td>${esc(s.user_id)}</td><td>${s.role}</td><td>${s.id===me.id?'(you)':`<button class=r onclick="delStaff('${s.id}','${esc(s.user_id)}')">Delete</button>`}</td></tr>`).join('')}</table></div>`;
+ ${L.map(s=>`<tr><td>${esc(s.full_name)}</td><td>${esc(s.user_id)}</td><td>${s.role}</td><td>${s.id===me.id?'(you)':`<button class=r onclick="delStaff('${s.id}','${esc(s.user_id)}')">Delete</button>`}</td></tr>`).join('')}</table></div>`;
  $('#sf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
   const{error}=await SB.rpc('create_staff',{uid:v.uid,pw:v.pw,nm:v.nm,r:v.r});
   if(error)return toast(error.message.includes('duplicate')?'That user ID is taken':error.message);toast('Account created');vStaff()};
@@ -206,14 +245,13 @@ function vAcct(){
  $('#pf').onsubmit=async e=>{e.preventDefault();if($('#np').value!==$('#np2').value)return toast('Passwords do not match');
   const{error}=await SB.auth.updateUser({password:$('#np').value});toast(error?error.message:'Password updated');if(!error)e.target.reset()};
 }
-// Show/hide eye button on every password box (login, add staff, change password)
+
+// Eye button on every password box
 function eyes(){document.querySelectorAll('input[type=password]').forEach(i=>{
  if(i.parentNode.classList.contains('pw'))return;
  const w=document.createElement('span');w.className='pw';i.before(w);w.append(i);
- const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁';
- b.setAttribute('aria-label','Show password');
- b.onclick=()=>{const hide=i.type==='password';i.type=hide?'text':'password';b.textContent=hide?'🙈':'👁';b.setAttribute('aria-label',hide?'Hide password':'Show password')};
- w.append(b)})}
+ const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁';b.setAttribute('aria-label','Show password');
+ b.onclick=()=>{const h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'🙈':'👁'};w.append(b)})}
 new MutationObserver(eyes).observe(app,{childList:true,subtree:true});
 boot();
 </script></body></html>
